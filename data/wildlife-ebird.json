@@ -1,5 +1,30 @@
 {
   "speciesSeen": 23,
+  "species": [
+    "anarhynchus alexandrinus",
+    "ardea alba",
+    "ardea cinerea",
+    "chroicocephalus ridibundus",
+    "ciconia ciconia",
+    "ciconia nigra",
+    "circus aeruginosus",
+    "egretta garzetta",
+    "erithacus rubecula",
+    "gyps fulvus",
+    "himantopus himantopus",
+    "ichthyaetus audouinii",
+    "larus michahellis",
+    "pandion haliaetus",
+    "phalacrocorax carbo",
+    "phoenicopterus roseus",
+    "phylloscopus collybita",
+    "pica pica",
+    "platalea leucorodia",
+    "plegadis falcinellus",
+    "pluvialis squatarola",
+    "porphyrio porphyrio",
+    "streptopelia decaocto"
+  ],
   "checklists": 12,
   "areas": [
     {

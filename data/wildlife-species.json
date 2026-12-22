@@ -39,6 +39,10 @@
   "globicephala melas": { "en": "Long-finned pilot whale", "es": "Calderón común" },
   "physeter macrocephalus": { "en": "Sperm whale", "es": "Cachalote" },
   "mola mola": { "en": "Ocean sunfish", "es": "Pez luna" },
+  "arion ater": { "en": "Black slug", "es": "Babosa negra" },
+  "cornu aspersum": { "en": "Garden snail", "es": "Caracol común" },
+  "demoiselle (calopterygidae)": { "en": "Demoiselle (Calopterygidae)", "es": "Caballito del diablo (Calopterygidae)" },
+  "ladybird (coccinellidae)": { "en": "Ladybird (Coccinellidae)", "es": "Mariquita (Coccinellidae)" },
   "unidentified bird": { "en": "Unidentified bird", "es": "Ave sin identificar" },
   "unidentified wildlife": { "en": "Unidentified wildlife", "es": "Fauna sin identificar" }
 }

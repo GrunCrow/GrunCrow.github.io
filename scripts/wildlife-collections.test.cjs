@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { buildCollections, buildAreas, formatDiaryText, getSpeciesNames, getOverviewRects } = require('../js/wildlife-model.js');
+const { buildCollections, buildAreas, formatDiaryText, formatDate, getSpeciesNames, getOverviewRects, filterGallery, countWildSpecies } = require('../js/wildlife-model.js');
 
 const trips = [{ id: 'marsh', place: 'The marsh', date: '2026-12-13', description: 'A visit.' }];
 const photos = [
@@ -10,6 +10,52 @@ const photos = [
     { collection: 'marsh', category: 'other', commonName: 'Fox' },
     { category: 'birds', commonName: 'Unidentified bird' }
 ];
+
+test('searches gallery names, places and dates while retaining only matching photographs', () => {
+    const groups = [{ place: 'Los Toruños', areaId: 'algaida', date: '2026-12-06', photos: [
+        { species: 'Tringa totanus', commonName: 'Common redshank' },
+        { species: 'Pica pica', commonName: 'Eurasian magpie' }
+    ] }];
+    const names = { 'tringa totanus': { en: 'Common redshank', es: 'Archibebe común' } };
+    const labels = { algaida: { name: 'La Algaida and Los Toruños Park' } };
+    for (const query of ['TRINGA', 'redshank', 'archibebe comun']) {
+        assert.deepEqual(filterGallery(groups, query, names, labels)[0].photos.map(p => p.species), ['Tringa totanus']);
+    }
+    for (const query of ['torunos', 'algaida', '2026-12-06', '6 December 2026']) {
+        assert.equal(filterGallery(groups, query, names, labels)[0].photos.length, 2);
+    }
+    assert.deepEqual(filterGallery(groups, 'not found', names, labels), []);
+    assert.equal(filterGallery(groups, '  ', names, labels)[0].photos.length, 2);
+});
+
+test('preserves month-only dates in photograph details and search', () => {
+    const groups = [{ place: 'Early photographs', photos: [{ species: 'Cornu aspersum', date: '2018-10' }] }];
+    assert.equal(filterGallery(groups, 'October 2018', {}, {}).length, 1);
+    assert.equal(filterGallery(groups, '2018-10-01', {}, {}).length, 0);
+    assert.equal(formatDate('2018-10'), 'October 2018');
+    assert.equal(formatDate('2018-07-16'), '16 July 2018');
+});
+
+test('finds a tentative species in a photo note without counting it as confirmed', () => {
+    const photo = {
+        species: '', commonName: 'Demoiselle (Calopterygidae)',
+        note: 'Possibly Calopteryx xanthostoma, but the species identification is uncertain.'
+    };
+    const groups = [{ place: 'Early photographs', photos: [photo] }];
+    assert.equal(filterGallery(groups, 'Calopteryx xanthostoma', {}, {}).length, 1);
+    assert.equal(countWildSpecies([], [photo], []), 0);
+});
+
+test('counts distinct wild species across records without double-counting subspecies or domestic animals', () => {
+    const observations = ['Pica pica', 'Cervus elaphus'];
+    const pictures = [{ species: 'Pica pica' }, { species: 'Tringa totanus' }, { species: '' }];
+    const fieldTrips = [{ species: [
+        { scientificName: 'Cervus elaphus hispanicus' },
+        { scientificName: 'Dama dama' }, { scientificName: 'Bos taurus', domestic: true },
+        { scientificName: 'Pica sp.' }
+    ] }];
+    assert.equal(countWildSpecies(observations, pictures, fieldTrips), 4);
+});
 
 test('formats diary paragraphs and bold, italic and combined emphasis', () => {
     assert.equal(

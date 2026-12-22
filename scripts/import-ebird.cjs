@@ -121,6 +121,7 @@ function importExport(text, rules = []) {
     }
     return {
         speciesSeen: species.size,
+        species: [...species].sort(),
         checklists: checklists.size,
         areas: [...areas.values()]
             .sort((a, b) => a.latitude - b.latitude || a.longitude - b.longitude)

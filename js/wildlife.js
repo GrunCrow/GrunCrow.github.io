@@ -7,14 +7,12 @@
     let trips;
     let speciesCatalogue;
     let projects;
-    const { escapeHtml, formatDiaryText } = WildlifeModel;
+    let areaLabels = {};
+    let refreshGallery;
+    const { escapeHtml, formatDiaryText, formatDate } = WildlifeModel;
     const speciesNames = (scientificName, fallback) =>
         WildlifeModel.getSpeciesNames(scientificName, speciesCatalogue, fallback);
     const bilingualName = names => `${escapeHtml(names.en)} <span class="species-spanish" lang="es">${escapeHtml(names.es)}</span>`;
-    const formatDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-    });
-
     async function readData(url) {
         const response = await fetch(url);
         if (!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
@@ -43,9 +41,16 @@
             }).join('');
         }
 
-        function renderGallery(view) {
+        const search = document.getElementById('gallery-search');
+        const searchStatus = document.getElementById('gallery-search-status');
+        let currentView = 'all';
+        function renderGallery() {
+            const view = currentView;
             const isCollections = view === 'collections';
-            const groups = WildlifeModel.buildCollections(photos, trips, isCollections ? 'all' : view);
+            const groups = WildlifeModel.filterGallery(
+                WildlifeModel.buildCollections(photos, trips, isCollections ? 'all' : view),
+                search.value, speciesCatalogue, areaLabels
+            );
             const visibleGroups = isCollections ? groups : groups.filter(group => group.photos.length);
             gallery.innerHTML = visibleGroups.map(collection => {
                 const date = collection.date ? formatDate(collection.date) : '';
@@ -81,14 +86,21 @@
                     </div>
                 </details>`;
             }).join('');
-            if (!visibleGroups.length) gallery.innerHTML = '<p>No photographs in this category yet.</p>';
+            if (!visibleGroups.length) gallery.innerHTML = search.value.trim() ?
+                '<p>No matches found. Try a different search or category.</p>' : '<p>No photographs in this category yet.</p>';
+            const photoCount = visibleGroups.reduce((total, group) => total + group.photos.length, 0);
+            searchStatus.textContent = search.value.trim() ?
+                `${photoCount} matching ${photoCount === 1 ? 'photograph' : 'photographs'}${isCollections ? ` in ${visibleGroups.length} ${visibleGroups.length === 1 ? 'collection' : 'collections'}` : ''}.` : '';
         }
 
-        renderGallery('all');
+        refreshGallery = renderGallery;
+        renderGallery();
+        search.addEventListener('input', renderGallery);
         document.querySelector('.gallery-filters').addEventListener('click', event => {
             const button = event.target.closest('button[data-category]');
             if (!button) return;
-            renderGallery(button.dataset.category);
+            currentView = button.dataset.category;
+            renderGallery();
             document.querySelectorAll('.gallery-filters button').forEach(item => {
                 item.setAttribute('aria-pressed', String(item === button));
             });
@@ -129,6 +141,9 @@
         document.getElementById('species-seen').textContent = data.speciesSeen;
         document.getElementById('checklists').textContent = data.checklists;
         if (!photos || !trips || !speciesCatalogue || !projects) throw new Error('Photo and field-trip data are unavailable');
+        document.getElementById('species-total').textContent = WildlifeModel.countWildSpecies(data.species, photos, trips);
+        areaLabels = labels;
+        if (document.getElementById('gallery-search').value.trim()) refreshGallery();
         const projectsById = new Map(projects.map(project => [project.id, project]));
         for (const trip of trips) {
             for (const id of trip.projects || []) {

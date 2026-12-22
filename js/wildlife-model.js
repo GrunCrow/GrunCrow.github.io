@@ -12,6 +12,14 @@ const WildlifeModel = (() => {
             )}</p>`).join('');
     }
 
+    function formatDate(date) {
+        const monthOnly = /^\d{4}-\d{2}$/.test(date);
+        const value = monthOnly ? `${date}-01` : date;
+        const options = { month: 'long', year: 'numeric', timeZone: 'UTC' };
+        if (!monthOnly) options.day = 'numeric';
+        return new Date(`${value}T12:00:00Z`).toLocaleDateString('en-GB', options);
+    }
+
     function getSpeciesNames(scientificName, catalogue, fallback = '') {
         const key = (scientificName || fallback).trim().toLowerCase();
         const names = catalogue[key];
@@ -44,6 +52,36 @@ const WildlifeModel = (() => {
         }
         if (unassigned.photos.length) collections.push(unassigned);
         return collections.filter(collection => collection.photos.length || (category === 'all' && collection.landscape));
+    }
+
+    function filterGallery(groups, query, catalogue, labels) {
+        const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+        if (!terms.length) return groups;
+        const dateText = value => value ? `${value} ${formatDate(value)}` : '';
+        const matches = text => terms.every(term => normalize(text).includes(term));
+        return groups.map(group => {
+            const groupText = [group.place, group.title, labels[group.areaId]?.name, dateText(group.date)].join(' ');
+            if (matches(groupText)) return group;
+            const matchingPhotos = group.photos.filter(photo => {
+                const names = getSpeciesNames(photo.species, catalogue, photo.commonName);
+                return matches([groupText, photo.species, photo.commonName, names.en, names.es, photo.note,
+                    photo.place, labels[photo.areaId]?.name, dateText(photo.date)].join(' '));
+            });
+            return { ...group, photos: matchingPhotos, landscape: null };
+        }).filter(group => group.photos.length || group.landscape);
+    }
+
+    function countWildSpecies(observations, photos, trips) {
+        const names = [
+            ...observations,
+            ...photos.filter(photo => !photo.domestic).map(photo => photo.species),
+            ...trips.flatMap(trip => (trip.species || []).filter(item => !item.domestic).map(item => item.scientificName))
+        ];
+        const species = names.map(name => (name || '').trim().toLowerCase().split(/\s+/))
+            .filter(parts => parts.length >= 2 && /^[a-z-]+$/.test(parts[0]) && /^[a-z-]+$/.test(parts[1]) && parts[1] !== 'sp')
+            .map(parts => `${parts[0]} ${parts[1]}`);
+        return new Set(species).size;
     }
 
     function buildAreas(observations, labels, trips, photos) {
@@ -91,7 +129,7 @@ const WildlifeModel = (() => {
         return [...areas.values()];
     }
 
-    return { escapeHtml, formatDiaryText, getSpeciesNames, getOverviewRects, buildCollections, buildAreas };
+    return { escapeHtml, formatDiaryText, formatDate, getSpeciesNames, getOverviewRects, buildCollections, filterGallery, countWildSpecies, buildAreas };
 })();
 
 if (typeof module !== 'undefined') module.exports = WildlifeModel;

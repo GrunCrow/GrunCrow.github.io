@@ -51,6 +51,19 @@ test('imports distinct species and approximate areas without private fields', ()
     assert.doesNotMatch(JSON.stringify(data), /Private|private note|37\.123456|S1/);
 });
 
+test('preserves species without coordinates for the overall wildlife count', () => {
+    const csv = [
+        'Envío ID,Nombre científico,Latitud,Longitud',
+        'S1,Ciconia ciconia,37,-6',
+        'S2,Platalea leucorodia,,',
+        'S3,Anas sp.,,'
+    ].join('\n');
+    const { result, data } = runImport(csv);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(data.species, ['ciconia ciconia', 'platalea leucorodia']);
+    assert.equal(data.areas.length, 1);
+});
+
 test('separates curated locations sharing one rounded point without exporting raw IDs or dates', () => {
     const csv = [
         'Envío ID,Nombre científico,Nombre común,Ubicación de la ID,Fecha,Latitud,Longitud',

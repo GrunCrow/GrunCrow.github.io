@@ -63,6 +63,7 @@
                     <p>A map of areas where I've spent time watching wildlife (locations are approximate)</p>
                 </div>
                 <div class="stats" aria-label="Diary at a glance">
+                    <div><strong id="species-total">—</strong><span>unique wild species recorded</span></div>
                     <div><strong id="species-seen">—</strong><span>bird species recorded on eBird</span></div>
                     <div><strong id="species-photographed">—</strong><span>species photographed in this diary</span></div>
                     <div><strong id="checklists">—</strong><span>eBird checklists</span></div>
@@ -104,7 +105,12 @@
                 <button type="button" data-category="other" aria-pressed="false">Other wildlife</button>
                 <button type="button" data-category="collections" aria-pressed="false">Collections</button>
             </div>
-            <div id="photo-gallery" class="collections" aria-live="polite"><p>Loading photographs…</p></div>
+            <div class="gallery-search">
+                <label for="gallery-search">Search photographs and collections</label>
+                <input id="gallery-search" type="search" placeholder="Species, location or date" aria-describedby="gallery-search-status">
+                <p id="gallery-search-status" role="status"></p>
+            </div>
+            <div id="photo-gallery" class="collections"><p>Loading photographs…</p></div>
         </section>
     </main>
     <dialog id="photo-dialog" aria-labelledby="dialog-title">

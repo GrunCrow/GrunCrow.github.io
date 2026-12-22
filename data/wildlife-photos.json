@@ -121,13 +121,58 @@
     "note": ""
   },
   {
-    "src": "images/wildlife/birds/unidentified-bird-undated.webp",
+    "src": "images/wildlife/birds/old/yellow-legged-gull.webp",
+    "collection": "early-wildlife-photographs",
     "category": "birds",
+    "species": "Larus michahellis",
+    "commonName": "Yellow-legged gull",
+    "date": "2018-07-19",
+    "place": "Puerto de Castro Urdiales",
+    "alt": "Yellow-legged gull standing against a backdrop of sea and sky",
+    "note": ""
+  },
+  {
+    "src": "images/wildlife/insects/old/demoiselle.webp",
+    "collection": "early-wildlife-photographs",
+    "category": "other",
     "species": "",
-    "commonName": "Unidentified bird",
-    "date": "",
+    "commonName": "Demoiselle (Calopterygidae)",
+    "date": "2017-07-13",
+    "place": "Galicia",
+    "alt": "Dark-winged blue damselfly perched on a grass seed head",
+    "note": "Possibly *Calopteryx xanthostoma*, but the species identification is uncertain."
+  },
+  {
+    "src": "images/wildlife/insects/old/ladybird.webp",
+    "collection": "early-wildlife-photographs",
+    "category": "other",
+    "species": "",
+    "commonName": "Ladybird (Coccinellidae)",
+    "date": "2018-04-28",
+    "place": "El Chorro",
+    "alt": "Red ladybird on grey stones",
+    "note": "Possibly *Coccinella septempunctata*, but the species identification is uncertain."
+  },
+  {
+    "src": "images/wildlife/molluscs/old/black-slug.webp",
+    "collection": "early-wildlife-photographs",
+    "category": "other",
+    "species": "Arion ater",
+    "commonName": "Black slug",
+    "date": "2018-07-16",
+    "place": "Asturias",
+    "alt": "Black slug crossing a stone among vegetation in Asturias",
+    "note": ""
+  },
+  {
+    "src": "images/wildlife/molluscs/old/garden-snail.webp",
+    "collection": "early-wildlife-photographs",
+    "category": "other",
+    "species": "Cornu aspersum",
+    "commonName": "Garden snail",
+    "date": "2018-10",
     "place": "",
-    "alt": "Distant bird flying against a blue sky",
+    "alt": "Garden snail moving across a pale stone",
     "note": ""
   }
 ]
