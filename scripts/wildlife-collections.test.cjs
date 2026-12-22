@@ -206,3 +206,15 @@ test('all diary image paths resolve to existing files', () => {
     assert.deepEqual(images.filter(src => src.split('/').some(part => /^[_#.]/.test(part))),
         [], 'GitHub Pages/Jekyll excludes paths beginning with an underscore, dot, or hash');
 });
+
+test('the diary favicon path matches the exact casing of the asset', () => {
+    const root = path.join(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'wildlife.html'), 'utf8');
+    const match = html.match(/<link\s+rel="icon"\s+href="([^"]+)"/);
+    assert.ok(match, 'Missing favicon');
+    let directory = root;
+    for (const part of match[1].split('/')) {
+        assert.ok(fs.readdirSync(directory).includes(part), `Path component has incorrect casing or is missing: ${part}`);
+        directory = path.join(directory, part);
+    }
+});

@@ -107,16 +107,15 @@
         });
 
         const dialog = document.getElementById('photo-dialog');
-        dialog.addEventListener('keydown', event => {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                dialog.close();
-            }
-        });
-        document.addEventListener('click', event => {
-            const button = event.target.closest('button[data-photo]');
-            if (!button) return;
-            const photo = photos[Number(button.dataset.photo)];
+        const navigation = document.getElementById('photo-navigation');
+        const previous = document.getElementById('previous-photo');
+        const next = document.getElementById('next-photo');
+        let sequence = [];
+        let currentPhoto = 0;
+        function showPhoto(index) {
+            if (index < 0 || index >= sequence.length) return;
+            currentPhoto = index;
+            const photo = photos[sequence[index]];
             const names = speciesNames(photo.species, photo.commonName);
             document.getElementById('dialog-image').src = photo.src;
             document.getElementById('dialog-image').alt = photo.alt;
@@ -126,6 +125,35 @@
             document.getElementById('dialog-details').textContent =
                 [photo.place, photo.date ? formatDate(photo.date) : ''].filter(Boolean).join(' · ');
             document.getElementById('dialog-note').innerHTML = formatDiaryText(photo.note || '');
+            document.getElementById('photo-position').textContent = `${index + 1} / ${sequence.length}`;
+            document.getElementById('photo-announcement').textContent = `Photograph ${index + 1} of ${sequence.length}: ${names.en}`;
+            previous.setAttribute('aria-disabled', String(index === 0));
+            next.setAttribute('aria-disabled', String(index === sequence.length - 1));
+        }
+        previous.addEventListener('click', () => showPhoto(currentPhoto - 1));
+        next.addEventListener('click', () => showPhoto(currentPhoto + 1));
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                dialog.close();
+            } else if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+                (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+                event.preventDefault();
+                showPhoto(currentPhoto + (event.key === 'ArrowLeft' ? -1 : 1));
+            }
+        });
+        document.addEventListener('click', event => {
+            const button = event.target.closest('button[data-photo]');
+            if (!button) return;
+            const container = button.closest('#photo-gallery, #area-details');
+            if (!container) throw new Error('Photo button is outside the gallery and area details');
+            const visibleButtons = [...container.querySelectorAll('button[data-photo]')]
+                .filter(item => !item.closest('details:not([open])') && item.getClientRects().length);
+            sequence = visibleButtons.map(item => Number(item.dataset.photo));
+            const index = visibleButtons.indexOf(button);
+            if (index === -1) throw new Error('Selected photo is not visible');
+            navigation.hidden = sequence.length < 2;
+            showPhoto(index);
             dialog.showModal();
         });
     } catch (error) {
@@ -290,6 +318,23 @@
             map.on('move zoom resize', updateOverview);
             updateOverview();
 
+            const markerGroup = L.markerClusterGroup ? L.markerClusterGroup({
+                maxClusterRadius: 55,
+                iconCreateFunction: cluster => {
+                    const count = cluster.getAllChildMarkers()
+                        .reduce((total, marker) => total + marker.options.areaCount, 0);
+                    cluster.options.title = `${count} nearby areas. Activate to explore.`;
+                    return L.divIcon({
+                        className: 'map-cluster marker-cluster',
+                        html: `<span aria-hidden="true">${count}</span><span class="visually-hidden">${count} nearby areas. Activate to explore.</span>`,
+                        iconSize: [48, 48]
+                    });
+                }
+            }) : L.layerGroup();
+            if (!L.markerClusterGroup) {
+                console.error('Map marker clustering could not be loaded.');
+                mapStatus.textContent = 'Nearby areas could not be grouped; use the area list to explore them.';
+            }
             const points = new Map();
             areas.forEach((area, index) => {
                 const key = `${area.latitude},${area.longitude}`;
@@ -309,10 +354,12 @@
                     `<button type="button" data-map-area="${index}">${escapeHtml(areas[index].name)}<span>${escapeHtml(descriptions(areas[index]))}</span></button>`
                 ).join('')}</div>`;
                 const marker = L.marker([pointAreas[0].latitude, pointAreas[0].longitude], {
-                    icon, title: names, alt: `Map areas: ${names}`
-                }).addTo(map).bindPopup(popup);
-                marker.getElement().setAttribute('aria-label', `Map areas: ${names}`);
+                    icon, title: names, alt: `Map areas: ${names}`, areaCount: indexes.length
+                }).bindPopup(popup);
+                marker.on('add', () => marker.getElement().setAttribute('aria-label', `Map areas: ${names}`));
+                markerGroup.addLayer(marker);
             }
+            markerGroup.addTo(map);
             map.getContainer().addEventListener('click', event => {
                 const button = event.target.closest('button[data-map-area]');
                 if (!button) return;
