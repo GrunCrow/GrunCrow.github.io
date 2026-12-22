@@ -1,11 +1,23 @@
 [
   {
+    "id": "flybb",
+    "type": "research",
+    "title": "FlyBB: Flying Beyond Boundaries",
+    "organization": "Universidad de Cádiz & DeTect Inc.",
+    "period": "September 2026 - Present",
+    "status": "ongoing",
+    "description": "FlyBB uses artificial intelligence, multisensor systems, and citizen science to monitor bird and bat migration across the Strait of Gibraltar.",
+    "objectives": [
+      "Establish an intercontinental migration monitoring network between Europe and Africa."
+    ]
+  },
+  {
     "id": "seanimalmove",
     "type": "research",
     "featured": false,
     "title": "SEANIMALMOVE",
     "organization": "Universidad de Cádiz",
-    "period": "June 2024 - Present",
+    "period": "June 2024 - September 2025",
     "status": "completed",
     "description": "Development of deep learning models for automated classification of avian sounds and submarine acoustic soundscapes.",
     "tasks": [

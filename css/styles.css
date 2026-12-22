@@ -1,5 +1,5 @@
 @keyframes fadeIn {
-    from { opacity: 0; }
+    from { opacity: 0.94; }
     to { opacity: 1; }
 }
 
@@ -9,20 +9,14 @@
 }
 
 @keyframes heroReveal {
-    from {
-        opacity: 0;
-        transform: translateY(22px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0.8; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes heroImageReveal {
     from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
+        opacity: 0.8;
+        transform: translateY(12px) scale(0.97);
     }
     to {
         opacity: 1;
@@ -30,24 +24,20 @@
     }
 }
 
-@keyframes discoverCue {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(4px); }
-}
-
 :root {
-    --bg: #f4f6fb;
+    --bg: #f2f5f9;
     --card: #ffffff;
-    --text: #3e495d;
-    --muted: #566077;
-    --primary: #00004c;
-    --primary-hover: #0056b3;
+    --text: #34445a;
+    --muted: #4b5c73;
+    --primary: #102b50;
+    --primary-hover: #214d78;
     --accent: #ff7a59;
-    --border: #e4e7ef;
+    --accent-ink: #a63d28;
+    --border: #dce3eb;
     --link-color: var(--primary);
-    --link-hover-color: var(--accent);
-    --link-underline-color: rgba(0, 0, 76, 0.28);
-    --header-bg: #333333;
+    --link-hover-color: var(--accent-ink);
+    --link-underline-color: rgba(16, 43, 80, 0.35);
+    --header-bg: #202c3b;
     --header-text: #ffffff;
     --footer-bg: #1a1f2e;
     --footer-text: #f5f7fb;
@@ -89,7 +79,7 @@ body {
     display: flex;
     flex-direction: column;
     position: relative;
-    background-color: var(--bg);
+    background: linear-gradient(155deg, #edf2f7 0%, var(--bg) 42%, #e8eff5 100%);
     color: var(--text);
 }
 
@@ -164,8 +154,14 @@ main :is(p, li, h3, h4, h5, h6) a:not(.button):focus-visible {
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid #21549a;
     outline-offset: 2px;
+}
+
+header :is(a, button):focus-visible,
+.hero-section a:focus-visible,
+footer :is(a, button):focus-visible {
+    outline-color: #ffb49e;
 }
 
 /* Keep content headings in the original dark blue tone */
@@ -232,22 +228,6 @@ main h4 {
         hyphens: auto;
     }
 }
-body::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('../images/backgrounds/nature_ai_light.png');
-    background-size: cover; /* Make the image cover the entire body */
-    background-repeat: no-repeat; /* Prevent the image from repeating */
-    background-position: center; /* Center the image */
-    opacity: 0.1; /* Adjust opacity as needed */
-    z-index: -1; /* Place the pseudo-element behind other content */
-}
-
-
 header {
     background-color: var(--header-bg);
     position: sticky;
@@ -261,7 +241,6 @@ header {
     align-items: center; 
     text-align: left;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    transition: padding 0.3s ease;
     gap: 16px;
 }
 
@@ -289,7 +268,7 @@ header {
     height: 2px;
     background: currentColor;
     border-radius: 2px;
-    margin: 5px 0;
+    margin: 3px 0;
 }
 
 .site-nav {
@@ -372,19 +351,19 @@ nav ul li a {
 
 nav ul li a:hover {
     background-color: rgba(255, 255, 255, 0.1);
-    color: var(--accent);
+    color: #ffb49e;
 }
 
 nav ul li a.active,
 nav ul li a[aria-current="page"] {
     background-color: rgba(255, 255, 255, 0.18);
-    color: var(--accent);
+    color: #ffb49e;
     font-weight: 700;
 }
 
 nav ul li a:focus-visible {
     background-color: rgba(255, 255, 255, 0.1);
-    color: var(--accent);
+    color: #ffb49e;
 }
 
 /* Responsive header */
@@ -528,8 +507,15 @@ body:has(.events-container) .page {
     margin: 18px 0;
     box-shadow: 0 10px 30px rgba(0,0,0,0.06);
     border: 1px solid var(--border);
-    animation: fadeIn 0.8s ease-in;
     scroll-margin-top: 120px;
+}
+
+.projects-main-content,
+.publications-content,
+.events-content,
+.cv-content,
+.social-content {
+    animation: fadeIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 section {
@@ -559,7 +545,7 @@ section.card {
 
 .project-box.featured-card {
     border: 2px solid var(--primary);
-    background: linear-gradient(170deg, #e0e4ff 0%, #ffffff 100%);
+    background: linear-gradient(170deg, #e8f0f7 0%, #ffffff 100%);
 }
 
 /* Style for presentation section */
@@ -928,7 +914,7 @@ img {
 
 .featured-card {
     border: 2px solid var(--primary);
-    background: linear-gradient(170deg, #e0e4ff 0%, #ffffff 100%);
+    background: linear-gradient(170deg, #e8f0f7 0%, #ffffff 100%);
     padding: 24px;
     border-radius: 12px;
     margin: 18px 0;
@@ -1245,7 +1231,7 @@ img {
     align-items: center;
     gap: 40px;
     padding: 44px 48px;
-    background: linear-gradient(135deg, #00004c 0%, #1a1f73 100%);
+    background: linear-gradient(135deg, #102b50 0%, #1d4268 100%);
     color: white;
     border: none;
     box-shadow: 0 16px 34px rgba(20, 36, 73, 0.18);
@@ -1283,7 +1269,7 @@ img {
 }
 
 .hero-section:hover .hero-image {
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, -2px, 0);
     box-shadow: 0 24px 42px rgba(10, 24, 52, 0.34);
 }
 
@@ -1299,8 +1285,7 @@ img {
     font-size: 2.5rem;
     color: white;
     letter-spacing: -0.03em;
-    opacity: 0;
-    animation: heroReveal 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s forwards;
+    animation: heroReveal 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
 }
 
 .hero-content .lead {
@@ -1310,8 +1295,7 @@ img {
     color: #e6ebf7;
     text-align: justify;
     text-justify: inter-word;
-    opacity: 0;
-    animation: heroReveal 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s forwards;
+    animation: heroReveal 0.68s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s both;
 }
 
 .hero-stats {
@@ -1328,8 +1312,7 @@ img {
     min-width: 150px;
     padding: 14px 0 0;
     border-top: 1px solid rgba(255, 255, 255, 0.22);
-    opacity: 0;
-    animation: heroReveal 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation: heroReveal 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .hero-stats .stat-item:nth-child(1) {
@@ -1440,7 +1423,7 @@ img {
 
 .feature-project-card a:hover,
 .feature-project-card a:focus-visible {
-    color: var(--accent);
+    color: var(--accent-ink);
 }
 
 .cta-panel {
@@ -1468,8 +1451,7 @@ img {
     font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
-    opacity: 0;
-    animation: heroReveal 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) 0.58s forwards;
+    animation: heroReveal 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) 0.58s both;
 }
 
 .highlights-card {
@@ -1505,8 +1487,8 @@ img {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.highlight-card:hover {
-    transform: translateY(-3px);
+.highlight-card:hover,
+.highlight-card:focus-within {
     box-shadow: 0 12px 20px rgba(0, 0, 76, 0.09);
 }
 
@@ -1527,14 +1509,34 @@ img {
     text-decoration: none;
 }
 
+.highlight-card a::after {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 2px;
+    margin-left: 0.4em;
+    vertical-align: middle;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+}
+
+.button i,
+.github-profile-btn i,
+.back-to-top i {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
 .highlight-card a:hover,
 .highlight-card a:focus-visible {
-    color: var(--accent);
+    color: var(--accent-ink);
 }
 
 .hero-discover-link i {
     font-size: 0.9rem;
-    animation: discoverCue 1.8s ease-in-out infinite;
+    transition: transform 0.2s ease;
 }
 
 .hero-discover-link:hover,
@@ -1578,7 +1580,6 @@ img {
 }
 
 .focus-item:hover {
-    transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
@@ -1752,6 +1753,7 @@ img {
     .home-container .card:not(.hero-section) > p,
     .research-focus-intro,
     .upcoming-event p {
+        text-align: left;
         hyphens: auto;
     }
     
@@ -2011,16 +2013,6 @@ footer {
     font-weight: 600;
 }
 
-/* Award badge animation */
-.pill:has(.fa-trophy) {
-    animation: subtle-glow 2s ease-in-out infinite;
-}
-
-@keyframes subtle-glow {
-    0%, 100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.3); }
-    50% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
-}
-
 /* Responsive poster/project layouts */
 @media (max-width: 960px) {
     .congress-poster-layout {
@@ -2173,7 +2165,7 @@ footer {
     padding: 20px;
     margin-bottom: 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cv-entry:hover {
@@ -2183,7 +2175,7 @@ footer {
 
 .cv-entry.featured-card {
     border: 2px solid var(--primary);
-    background: linear-gradient(170deg, #e0e4ff 0%, #ffffff 100%);
+    background: linear-gradient(170deg, #e8f0f7 0%, #ffffff 100%);
 }
 
 .cv-entry-header {
@@ -2279,7 +2271,7 @@ footer {
     border-radius: 8px;
     padding: 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cv-skill-card:hover {
@@ -2437,7 +2429,7 @@ footer {
     border-radius: 12px;
     padding: 24px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .social-platform-card:hover {
@@ -2447,7 +2439,7 @@ footer {
 
 .social-platform-card.featured-card {
     border: 2px solid var(--primary);
-    background: linear-gradient(170deg, #e0e4ff 0%, #ffffff 100%);
+    background: linear-gradient(170deg, #e8f0f7 0%, #ffffff 100%);
 }
 
 .social-header {
@@ -2520,14 +2512,13 @@ footer {
     border-radius: 8px;
     text-decoration: none;
     color: var(--text);
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .github-repo-card:hover {
     border-color: var(--primary);
     background: var(--card);
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transform: translateY(-2px);
 }
 
 .repo-header {
@@ -2700,12 +2691,11 @@ footer {
     border-radius: 6px;
     font-weight: 600;
     margin-top: 12px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .github-profile-btn:hover {
-    background: var(--accent);
-    transform: translateY(-2px);
+    background: var(--primary-hover);
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
@@ -2719,7 +2709,7 @@ footer {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     border: none;
     cursor: pointer;
 }
@@ -2735,13 +2725,8 @@ footer {
 }
 
 .button.primary-button:hover {
-    background: var(--accent);
-    transform: translateY(-2px);
+    background: var(--primary-hover);
     box-shadow: 0 4px 12px rgba(255, 122, 89, 0.3);
-}
-
-.button.primary-button:active {
-    transform: translateY(0);
 }
 
 .button.secondary-button {
@@ -2753,17 +2738,15 @@ footer {
 .button.secondary-button:hover {
     background: var(--primary);
     color: white;
-    transform: translateY(-2px);
 }
 
 .button.accent-button {
-    background: var(--accent);
+    background: var(--accent-ink);
     color: white;
 }
 
 .button.accent-button:hover {
-    background: var(--accent);
-    transform: translateY(-2px);
+    background: #802c1e;
     box-shadow: 0 4px 12px rgba(255, 122, 89, 0.3);
 }
 
@@ -2988,7 +2971,7 @@ footer {
 }
 
 .project-collapsible-trigger:focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid #21549a;
     outline-offset: 3px;
 }
 
@@ -3306,5 +3289,36 @@ footer {
 
     .project-images-rectangles img {
         height: auto;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .highlight-card a:hover::after {
+        transform: scaleX(1);
+    }
+
+    .button:hover i,
+    .github-profile-btn:hover i {
+        transform: translateX(4px);
+    }
+
+    .back-to-top:hover i {
+        transform: translateY(-4px);
+    }
+
+    .hero-discover-link:hover i {
+        transform: translateY(3px);
+    }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .hero-section:hover::before,
+    .hero-section:hover .hero-image,
+    #presentation img:hover,
+    .project-images-rectangles img:hover,
+    .project-images-circles img:hover,
+    .congress-poster-link:hover .congress-poster-img,
+    .congress-poster-img:hover {
+        transform: none;
     }
 }

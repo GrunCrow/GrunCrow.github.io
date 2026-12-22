@@ -1,0 +1,158 @@
+{
+  "speciesSeen": 23,
+  "checklists": 12,
+  "areas": [
+    {
+      "id": "la-algaida",
+      "latitude": 36.5,
+      "longitude": -6.2,
+      "checklists": 2,
+      "species": [
+        {
+          "scientificName": "Pica pica",
+          "commonName": "Eurasian Magpie"
+        },
+        {
+          "scientificName": "Pluvialis squatarola",
+          "commonName": "Black-bellied Plover"
+        },
+        {
+          "scientificName": "Streptopelia decaocto",
+          "commonName": "Eurasian Collared-Dove"
+        }
+      ]
+    },
+    {
+      "id": "36.5,-6.2",
+      "latitude": 36.5,
+      "longitude": -6.2,
+      "checklists": 2,
+      "species": [
+        {
+          "scientificName": "Anarhynchus alexandrinus",
+          "commonName": "Kentish Plover"
+        },
+        {
+          "scientificName": "Phoenicopterus roseus",
+          "commonName": "Greater Flamingo"
+        }
+      ]
+    },
+    {
+      "id": "37.1,-6",
+      "latitude": 37.1,
+      "longitude": -6,
+      "checklists": 1,
+      "species": [
+        {
+          "scientificName": "Ardea alba",
+          "commonName": "Great Egret"
+        },
+        {
+          "scientificName": "Ardea cinerea",
+          "commonName": "Gray Heron"
+        },
+        {
+          "scientificName": "Ciconia ciconia",
+          "commonName": "White Stork"
+        },
+        {
+          "scientificName": "Ciconia nigra",
+          "commonName": "Black Stork"
+        },
+        {
+          "scientificName": "Circus aeruginosus",
+          "commonName": "Western Marsh Harrier"
+        },
+        {
+          "scientificName": "Egretta garzetta",
+          "commonName": "Little Egret"
+        },
+        {
+          "scientificName": "Himantopus himantopus",
+          "commonName": "Black-winged Stilt"
+        },
+        {
+          "scientificName": "Pandion haliaetus",
+          "commonName": "Osprey"
+        },
+        {
+          "scientificName": "Phalacrocorax carbo",
+          "commonName": "Great Cormorant"
+        },
+        {
+          "scientificName": "Phoenicopterus roseus",
+          "commonName": "Greater Flamingo"
+        },
+        {
+          "scientificName": "Phylloscopus collybita",
+          "commonName": "Common Chiffchaff"
+        },
+        {
+          "scientificName": "Platalea leucorodia",
+          "commonName": "Eurasian Spoonbill"
+        },
+        {
+          "scientificName": "Plegadis falcinellus",
+          "commonName": "Glossy Ibis"
+        },
+        {
+          "scientificName": "Porphyrio porphyrio",
+          "commonName": "Western Swamphen"
+        }
+      ]
+    },
+    {
+      "id": "39.3,-0.3",
+      "latitude": 39.3,
+      "longitude": -0.3,
+      "checklists": 4,
+      "species": [
+        {
+          "scientificName": "Chroicocephalus ridibundus",
+          "commonName": "Black-headed Gull"
+        },
+        {
+          "scientificName": "Ichthyaetus audouinii",
+          "commonName": "Audouin's Gull"
+        },
+        {
+          "scientificName": "Larus michahellis",
+          "commonName": "Yellow-legged Gull"
+        },
+        {
+          "scientificName": "Plegadis falcinellus",
+          "commonName": "Glossy Ibis"
+        }
+      ]
+    },
+    {
+      "id": "42.2,-7.7",
+      "latitude": 42.2,
+      "longitude": -7.7,
+      "checklists": 1,
+      "species": [
+        {
+          "scientificName": "Erithacus rubecula",
+          "commonName": "European Robin"
+        }
+      ]
+    },
+    {
+      "id": "42.6,0",
+      "latitude": 42.6,
+      "longitude": 0,
+      "checklists": 2,
+      "species": [
+        {
+          "scientificName": "Erithacus rubecula",
+          "commonName": "European Robin"
+        },
+        {
+          "scientificName": "Gyps fulvus",
+          "commonName": "Eurasian Griffon"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "brazo-del-este-2026-12-13",
+    "date": "2026-12-13",
+    "place": "Brazo del Este",
+    "areaId": "37.1,-6",
+    "title": "Queer birdwatching field trip!",
+    "description": "I just realised that my website is full of professional stuff, mostly AI and wildlife-related research. But I also want to share a bit more about myself... I'm queer. And this has something to do with this little collection and field trip!\n\nA queer women's organisation from Seville, Lesportivas, organised an introductory birdwatching field trip, and I joined with two friends who, just like me, are also computer scientists and wildlife lovers.\n\nIt was really cool to discover an area I didn't know about, learn about Cerro de las Cigüeñas and meet the local organisation ANEA. They didn't just show us the area and the birds living there; they also told us about the origins and history of the place.\n\nAnd what a story! A lot of anthropogenic destruction, attempts to turn what should have been a protected area into an urban dump, raves??? and, more recently, threats from human-caused fires... Despite all this, they are taking care of the place, trying to restore it and turn it into a refuge for biodiversity, not just birds!\n\nAlso, I'm quite competitive, but a little insecure at the same time, and somehow I managed to win not one, but TWO of the challenges Lesportivas organised!\n\nThe first one was for the best bird photograph. Quite unexpected, considering that I was the only nerd showing up with a big lens, so there were probably some expectations about my photos... when I barely knew what I was doing! The winning picture was of a **Himantopus himantopus** (Black-winged Stilt).\n\nAnd the second one? I came third in the challenge to identify the highest number of bird species. Hehe!"
+  },
+  {
+    "id": "algaida-2026-12-02",
+    "date": "2026-12-02",
+    "place": "Algaida",
+    "areaId": "la-algaida",
+    "title": "First \"telephoto\" lens!",
+    "description": "I bought the Sony 55–210mm f/4.5–6.3 OSS lens as a present to myself. I've always wanted a telephoto lens, but I was a student, and glass is expensive! I just remembered how much I wanted one when I first got into photography, and realised that I'm actually making money now, so I can just... spend some of my savings??\n\nIt's not an amazing lens, and it wasn't particularly expensive either, but I just wanted a starting point to reconnect with my camera and photography.\n\nOn 2 December 2026, as soon as I finished work, I went for a walk around this area, close to the University of Cádiz. It was already almost sunset, and these were the very first photos I took to test whether this second-hand lens was working properly!",
+    "landscape": {
+      "src": "images/wildlife/birds/20261202_Algaida/landscape.webp",
+      "alt": "Sunlit pine trees in Algaida"
+    }
+  }
+]

@@ -1,2 +1,12 @@
 data/future_publications.json
 AGENT_README.md
+data/MyEBirdData.csv
+images/birds/
+images/photos/profile/nature-nov-2026.jpg
+images/wildlife/**/*.jpg
+images/wildlife/**/*.jpeg
+.mcp.json
+.playwright-cli/
+.taste-skill/
+images/events/ii_jornadas_ecoinf/me_introducing.jpg
+images/events/ii_jornadas_ecoinf/presentation_room_slides.jpg
