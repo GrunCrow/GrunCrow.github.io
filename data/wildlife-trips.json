@@ -8,6 +8,18 @@
     "description": "I just realised that my website is full of professional stuff, mostly AI and wildlife-related research. But I also want to share a bit more about myself... I'm queer. And this has something to do with this little collection and field trip!\n\nA queer women's organisation from Seville, Lesportivas, organised an introductory birdwatching field trip, and I joined with two friends who, just like me, are also computer scientists and wildlife lovers.\n\nIt was really cool to discover an area I didn't know about, learn about Cerro de las Cigüeñas and meet the local organisation ANEA. They didn't just show us the area and the birds living there; they also told us about the origins and history of the place.\n\nAnd what a story! A lot of anthropogenic destruction, attempts to turn what should have been a protected area into an urban dump, raves??? and, more recently, threats from human-caused fires... Despite all this, they are taking care of the place, trying to restore it and turn it into a refuge for biodiversity, not just birds!\n\nAlso, I'm quite competitive, but a little insecure at the same time, and somehow I managed to win not one, but TWO of the challenges Lesportivas organised!\n\nThe first one was for the best bird photograph. Quite unexpected, considering that I was the only nerd showing up with a big lens, so there were probably some expectations about my photos... when I barely knew what I was doing! The winning picture was of a **Himantopus himantopus** (Black-winged Stilt).\n\nAnd the second one? I came third in the challenge to identify the highest number of bird species. Hehe!"
   },
   {
+    "id": "torunos-2026-12-06",
+    "date": "2026-12-06",
+    "place": "Los Toruños",
+    "areaId": "la-algaida",
+    "title": "Birds & Vites (Vegan-bites!)",
+    "description": "I'm a foodie. I love eating, trying new food, cooking and experimenting with new flavours. And I absolutely love vegan cuisine. I also love markets!\n\nThe main idea behind this day wasn't birdwatching or testing my camera again, but checking out some vegan food. In the end, though, we came up with a pretty cool plan with our group of friends: going for a walk around Los Toruños, watching some birds, taking a few pictures and, to top it all off, checking out the agroecological market they hold on the third Sunday of every month.\n\nSometimes, a vegan food truck called Water&Wind is there. I tried their food once with my partner and wow... it's amazing how much you can transform the taste and texture of vegetables!\n\nThere were so many different artisans showcasing their products, giving people the chance to try them and even take some home. Getting to sample all those little food creations was the perfect way to round off the day!",
+    "landscape": {
+      "src": "images/wildlife/birds/20261206_Torunos/landscape.webp",
+      "alt": "Sunlit seed heads among vegetation at Los Toruños"
+    }
+  },
+  {
     "id": "algaida-2026-12-02",
     "date": "2026-12-02",
     "place": "Algaida",
