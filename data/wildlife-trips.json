@@ -18,5 +18,80 @@
       "src": "images/wildlife/birds/20261202_Algaida/landscape.webp",
       "alt": "Sunlit pine trees in Algaida"
     }
+  },
+  {
+    "id": "donana-ai-census",
+    "place": "Doñana",
+    "areaId": "donana",
+    "title": "AI-Census fieldwork",
+    "projects": ["ai-census"],
+    "description": "Mammals seen and identified during my AI-Census work in Doñana. This is a retrospective species list: I don't have individual counts or dates for these records.",
+    "species": [
+      { "scientificName": "Cervus elaphus hispanicus" },
+      { "scientificName": "Dama dama" },
+      { "scientificName": "Sus scrofa baeticus" },
+      { "scientificName": "Lepus granatensis granatensis" },
+      { "scientificName": "Oryctolagus cuniculus algirus" },
+      { "scientificName": "Herpestes ichneumon" },
+      { "scientificName": "Genetta genetta" },
+      { "scientificName": "Bos taurus", "domestic": true },
+      { "scientificName": "Equus caballus", "domestic": true }
+    ]
+  },
+  {
+    "id": "donana-birdeep",
+    "place": "Doñana",
+    "areaId": "donana",
+    "title": "BIRDeep fieldwork",
+    "projects": ["birdeep"],
+    "description": "Field trips to Doñana as part of BIRDeep."
+  },
+  {
+    "id": "cazalla-fieldwork",
+    "place": "Cazalla",
+    "areaId": "cazalla",
+    "title": "Fieldwork overlooking the Strait",
+    "projects": ["seanimalmove", "flybb"],
+    "description": "Field trips to the Cazalla bird observatory near Tarifa, linked to SEANIMALMOVE and FlyBB."
+  },
+  {
+    "id": "strait-of-gibraltar-seanimalmove",
+    "place": "Strait of Gibraltar",
+    "areaId": "strait-of-gibraltar",
+    "title": "Out on the water",
+    "projects": ["seanimalmove"],
+    "description": "Boat-based fieldwork in the Strait of Gibraltar with SEANIMALMOVE. These are species I recorded during that work, rather than a dated checklist or a record of individual counts. The map marker represents an approximate offshore area, not a boat track.",
+    "species": [
+      { "scientificName": "Delphinus delphis" },
+      { "scientificName": "Stenella coeruleoalba" },
+      { "scientificName": "Tursiops truncatus" },
+      { "scientificName": "Globicephala melas" },
+      { "scientificName": "Physeter macrocephalus" },
+      { "scientificName": "Mola mola" }
+    ]
+  },
+  {
+    "id": "salina-de-cetinas-seanimalmove",
+    "place": "Salina de Cetinas",
+    "areaId": "salina-de-cetinas",
+    "title": "SEANIMALMOVE fieldwork",
+    "projects": ["seanimalmove"],
+    "description": "Field trips to Salina de Cetinas as part of SEANIMALMOVE."
+  },
+  {
+    "id": "salina-de-la-esperanza-seanimalmove",
+    "place": "Salina de la Esperanza",
+    "areaId": "salina-de-la-esperanza",
+    "title": "SEANIMALMOVE fieldwork",
+    "projects": ["seanimalmove"],
+    "description": "Field trips to Salina de la Esperanza as part of SEANIMALMOVE."
+  },
+  {
+    "id": "punta-de-los-saboneses-seanimalmove",
+    "place": "Punta de los Saboneses",
+    "areaId": "punta-de-los-saboneses",
+    "title": "SEANIMALMOVE fieldwork",
+    "projects": ["seanimalmove"],
+    "description": "Field trips to Punta de los Saboneses as part of SEANIMALMOVE."
   }
 ]

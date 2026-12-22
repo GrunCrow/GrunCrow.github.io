@@ -5,7 +5,12 @@
     const mapStatus = document.getElementById('map-status');
     let photos;
     let trips;
+    let speciesCatalogue;
+    let projects;
     const { escapeHtml, formatDiaryText } = WildlifeModel;
+    const speciesNames = (scientificName, fallback) =>
+        WildlifeModel.getSpeciesNames(scientificName, speciesCatalogue, fallback);
+    const bilingualName = names => `${escapeHtml(names.en)} <span class="species-spanish" lang="es">${escapeHtml(names.es)}</span>`;
     const formatDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', {
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
     });
@@ -17,20 +22,25 @@
     }
 
     try {
-        [photos, trips] = await Promise.all([
+        [photos, trips, speciesCatalogue, projects] = await Promise.all([
             readData('data/wildlife-photos.json'),
-            readData('data/wildlife-trips.json')
+            readData('data/wildlife-trips.json'),
+            readData('data/wildlife-species.json'),
+            readData('data/projects.json')
         ]);
         const species = new Set(photos.map(photo => photo.species && photo.species.trim().toLowerCase()).filter(Boolean));
         document.getElementById('species-photographed').textContent = species.size;
 
         function photoCards(collection) {
-            return collection.photos.map(photo => `<figure class="photo">
-                    <button type="button" class="photo-image" data-photo="${photos.indexOf(photo)}" aria-label="View photograph: ${escapeHtml(photo.commonName)}">
+            return collection.photos.map(photo => {
+                const names = speciesNames(photo.species, photo.commonName);
+                return `<figure class="photo">
+                    <button type="button" class="photo-image" data-photo="${photos.indexOf(photo)}" aria-label="View photograph: ${escapeHtml(names.en)} / ${escapeHtml(names.es)}">
                         <img src="${escapeHtml(photo.src)}" alt="" loading="lazy" decoding="async">
                     </button>
-                    <figcaption><strong>${escapeHtml(photo.commonName)}</strong>${photo.species ? `<i>${escapeHtml(photo.species)}</i>` : ''}</figcaption>
-                </figure>`).join('');
+                    <figcaption><strong>${escapeHtml(names.en)}</strong><span class="species-spanish" lang="es">${escapeHtml(names.es)}</span>${photo.species ? `<i>${escapeHtml(photo.species)}</i>` : ''}</figcaption>
+                </figure>`;
+            }).join('');
         }
 
         function renderGallery(view) {
@@ -95,9 +105,11 @@
             const button = event.target.closest('button[data-photo]');
             if (!button) return;
             const photo = photos[Number(button.dataset.photo)];
+            const names = speciesNames(photo.species, photo.commonName);
             document.getElementById('dialog-image').src = photo.src;
             document.getElementById('dialog-image').alt = photo.alt;
-            document.getElementById('dialog-title').textContent = photo.commonName;
+            document.getElementById('dialog-title').textContent = names.en;
+            document.getElementById('dialog-common-spanish').textContent = names.es;
             document.getElementById('dialog-species').textContent = photo.species || '';
             document.getElementById('dialog-details').textContent =
                 [photo.place, photo.date ? formatDate(photo.date) : ''].filter(Boolean).join(' · ');
@@ -116,19 +128,49 @@
         ]);
         document.getElementById('species-seen').textContent = data.speciesSeen;
         document.getElementById('checklists').textContent = data.checklists;
-        if (!photos || !trips) throw new Error('Photo and field-trip data are unavailable');
+        if (!photos || !trips || !speciesCatalogue || !projects) throw new Error('Photo and field-trip data are unavailable');
+        const projectsById = new Map(projects.map(project => [project.id, project]));
+        for (const trip of trips) {
+            for (const id of trip.projects || []) {
+                if (!projectsById.has(id)) throw new Error(`Unknown field-trip project: ${id}`);
+            }
+        }
         const areas = WildlifeModel.buildAreas(data.areas, labels, trips, photos)
-            .filter(area => area.checklists || area.photos.length);
+            .filter(area => area.checklists || area.photos.length || area.trips.length);
         let map;
         const countLabel = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
         const areaTypes = area => [
             area.checklists ? 'O' : '',
-            area.photos.length ? 'P' : ''
+            area.photos.length ? 'P' : '',
+            area.trips.length ? 'F' : ''
         ].filter(Boolean);
         const descriptions = area => [
             area.checklists ? countLabel(area.checklists, 'checklist', 'checklists') : '',
-            area.photos.length ? countLabel(area.photos.length, 'photo', 'photos') : ''
+            area.photos.length ? countLabel(area.photos.length, 'photo', 'photos') : '',
+            area.trips.length ? countLabel(area.trips.length, 'field-trip entry', 'field-trip entries') : ''
         ].filter(Boolean).join(' · ');
+        function recordedSpecies(items) {
+            return items.map(item => `<li>${bilingualName(speciesNames(item.scientificName, item.commonName))}
+                <i>${escapeHtml(item.scientificName)}</i></li>`).join('');
+        }
+        function fieldTripNotes(trip) {
+            const projectLinks = (trip.projects || []).map(id => {
+                const project = projectsById.get(id);
+                return `<a href="projects.html#${encodeURIComponent(id)}-project">${escapeHtml(project.title)}</a>`;
+            }).join('');
+            const wildlife = (trip.species || []).filter(item => !item.domestic);
+            const domestic = (trip.species || []).filter(item => item.domestic);
+            return `<article class="field-trip">
+                <div class="field-trip-heading">
+                    <div><h5>${escapeHtml(trip.title || trip.place)}</h5>
+                        <p>${trip.date ? escapeHtml(formatDate(trip.date)) : 'Dates not recorded'}</p></div>
+                    ${projectLinks ? `<div class="field-trip-projects" aria-label="Related projects">${projectLinks}</div>` : ''}
+                </div>
+                ${trip.description ? `<div class="${trip.description.includes('\n\n') ? 'collection-description' : 'field-trip-description'}">${formatDiaryText(trip.description)}</div>` : ''}
+                ${wildlife.length ? `<h6>Wildlife recorded (${wildlife.length} species)</h6><ul class="field-species">${recordedSpecies(wildlife)}</ul>` : ''}
+                ${domestic.length ? `<h6>Domestic animals also seen</h6><ul class="field-species">${recordedSpecies(domestic)}</ul>` : ''}
+            </article>`;
+        }
         function selectArea(index, focusDetails = false) {
             const area = areas[index];
             const photographed = new Map();
@@ -137,28 +179,31 @@
                 if (!photographed.has(key)) photographed.set(key, []);
                 photographed.get(key).push(photo);
             }
-            const observed = area.species.map(item => `<li>
-                ${item.commonName ? `${escapeHtml(item.commonName)} · ` : ''}<i>${escapeHtml(item.scientificName)}</i>
-            </li>`).join('');
+            const observed = recordedSpecies(area.species);
             const photoGroups = [...photographed.values()].map(group => {
                 const first = group[0];
-                return `<li><strong>${escapeHtml(first.commonName)}</strong>
+                const names = speciesNames(first.species, first.commonName);
+                return `<li><strong>${escapeHtml(names.en)}</strong><span class="species-spanish" lang="es">${escapeHtml(names.es)}</span>
                     ${first.species ? `<i>${escapeHtml(first.species)}</i>` : ''}
-                    <div class="area-photos">${group.map((photo, photoIndex) => `<button type="button" class="area-photo" data-photo="${photos.indexOf(photo)}" aria-label="View ${escapeHtml(photo.commonName)} photograph ${photoIndex + 1}">
+                    <div class="area-photos">${group.map((photo, photoIndex) => `<button type="button" class="area-photo" data-photo="${photos.indexOf(photo)}" aria-label="View ${escapeHtml(names.en)} / ${escapeHtml(names.es)} photograph ${photoIndex + 1}">
                         <img src="${escapeHtml(photo.src)}" alt="" loading="lazy" decoding="async">
                     </button>`).join('')}</div>
                 </li>`;
             }).join('');
             areaDetails.innerHTML = `<h3 tabindex="-1">${escapeHtml(area.name)}</h3>
                 <p>${escapeHtml(descriptions(area))}</p>
-                <div class="area-detail-columns">
-                    <section><h4>Observed on eBird (${area.species.length})</h4>
+                ${area.checklists || area.photos.length ? `<div class="area-detail-columns">
+                    ${area.checklists ? `<section><details class="area-observations">
+                        <summary><h4>Observed on eBird (${area.species.length} species)</h4></summary>
                         ${observed ? `<ul class="area-species">${observed}</ul>` : '<p>No identified eBird species recorded here.</p>'}
-                    </section>
-                    <section><h4>Photographed wildlife (${photographed.size - Number(photographed.has(''))} identified species)</h4>
+                    </details>
+                    </section>` : ''}
+                    ${area.photos.length ? `<section><h4>Photographed wildlife (${photographed.size - Number(photographed.has(''))} identified species)</h4>
                         ${photoGroups ? `<ul class="area-photographed">${photoGroups}</ul>` : '<p>No photographs linked to this area yet.</p>'}
-                    </section>
-                </div>`;
+                    </section>` : ''}
+                </div>` : ''}
+                ${area.trips.length ? `<section class="area-field-trips"><h4>Field trips</h4>
+                    ${area.trips.map(fieldTripNotes).join('')}</section>` : ''}`;
             areaList.querySelectorAll('button[data-area]').forEach(button => {
                 button.setAttribute('aria-pressed', String(Number(button.dataset.area) === index));
             });
@@ -179,7 +224,7 @@
         if (window.L && areas.length) {
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             map = L.map('map', {
-                scrollWheelZoom: false,
+                scrollWheelZoom: true,
                 zoomAnimation: !reduceMotion,
                 fadeAnimation: !reduceMotion,
                 markerZoomAnimation: !reduceMotion
@@ -190,6 +235,46 @@
             }).addTo(map);
             const bounds = L.latLngBounds(areas.map(area => [area.latitude, area.longitude]));
             map.fitBounds(bounds, { padding: [35, 35], maxZoom: 7 });
+
+            const overview = L.control({ position: 'bottomleft' });
+            overview.onAdd = () => {
+                const container = L.DomUtil.create('div', 'map-overview');
+                container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="World overview">
+                    <image href="https://tile.openstreetmap.org/0/0/0.png" width="256" height="256" />
+                    <rect class="overview-extent" />
+                    <rect class="overview-extent" />
+                </svg><span class="map-overview-caption">World view</span>`;
+                L.DomEvent.disableClickPropagation(container);
+                L.DomEvent.disableScrollPropagation(container);
+                return container;
+            };
+            overview.addTo(map);
+            const overviewSvg = overview.getContainer().querySelector('svg');
+            const overviewRectangles = [...overviewSvg.querySelectorAll('rect')];
+            overviewSvg.querySelector('image').addEventListener('error', () => {
+                console.warn('The world overview tile could not be loaded.');
+                overviewSvg.style.display = 'none';
+                overview.getContainer().querySelector('.map-overview-caption').textContent = 'World view unavailable';
+            }, { once: true });
+            function updateOverview() {
+                const view = map.getBounds();
+                const rectangles = WildlifeModel.getOverviewRects(
+                    map.project(view.getNorthWest(), 0), map.project(view.getSouthEast(), 0)
+                );
+                overviewRectangles.forEach((element, index) => {
+                    const rectangle = rectangles[index];
+                    element.style.display = rectangle ? '' : 'none';
+                    if (rectangle) {
+                        Object.entries(rectangle).forEach(([name, value]) => element.setAttribute(name, value));
+                    }
+                });
+                const center = map.getCenter().wrap();
+                overviewSvg.setAttribute('aria-label',
+                    `World overview: map centered at latitude ${center.lat.toFixed(1)}, longitude ${center.lng.toFixed(1)}; zoom ${map.getZoom()}.`);
+            }
+            map.on('move zoom resize', updateOverview);
+            updateOverview();
+
             const points = new Map();
             areas.forEach((area, index) => {
                 const key = `${area.latitude},${area.longitude}`;
@@ -198,7 +283,7 @@
             });
             for (const indexes of points.values()) {
                 const pointAreas = indexes.map(index => areas[index]);
-                const types = ['O', 'P'].filter(type => pointAreas.some(area => areaTypes(area).includes(type)));
+                const types = ['O', 'P', 'F'].filter(type => pointAreas.some(area => areaTypes(area).includes(type)));
                 const icon = L.divIcon({
                     className: 'map-marker',
                     html: `<span aria-hidden="true">${types.map(type => `<span class="marker-type marker-${type.toLowerCase()}">${type}</span>`).join('')}</span>`,

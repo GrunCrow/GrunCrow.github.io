@@ -1,8 +1,24 @@
 {
   "36.5,-6.2": { "name": "Bahía de Cádiz", "latitude": 36.5, "longitude": -6.2 },
-  "la-algaida": { "name": "La Algaida", "latitude": 36.5, "longitude": -6.2 },
+  "la-algaida": {
+    "name": "La Algaida and Los Toruños Park",
+    "latitude": 36.5,
+    "longitude": -6.2,
+    "mapPosition": { "latitude": 36.535, "longitude": -6.21 }
+  },
   "37.1,-6": { "name": "Brazo del Este", "latitude": 37.1, "longitude": -6 },
   "39.3,-0.3": { "name": "Albufera", "latitude": 39.3, "longitude": -0.3 },
   "42.2,-7.7": { "name": "Ourense", "latitude": 42.2, "longitude": -7.7 },
-  "42.6,0": { "name": "Ordesa and Fanlo", "latitude": 42.6, "longitude": 0 }
+  "42.6,0": { "name": "Ordesa and Fanlo", "latitude": 42.6, "longitude": 0 },
+  "donana": { "name": "Doñana", "latitude": 37, "longitude": -6.5 },
+  "cazalla": { "name": "Cazalla", "latitude": 36.03, "longitude": -5.58 },
+  "strait-of-gibraltar": { "name": "Strait of Gibraltar", "latitude": 35.97, "longitude": -5.55 },
+  "salina-de-cetinas": { "name": "Salina de Cetinas", "latitude": 36.57, "longitude": -6.15 },
+  "salina-de-la-esperanza": {
+    "name": "Salina de la Esperanza",
+    "latitude": 36.5,
+    "longitude": -6.2,
+    "mapPosition": { "latitude": 36.512, "longitude": -6.153 }
+  },
+  "punta-de-los-saboneses": { "name": "Punta de los Saboneses", "latitude": 36.54, "longitude": -6.23 }
 }

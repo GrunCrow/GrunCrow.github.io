@@ -12,16 +12,12 @@
         "description": "Artificial intelligence is transforming how ecological data are collected, processed, and interpreted, opening new ways to analyze images, sounds, spatial data, and other sources of information. Yet the emergence of new algorithms, models, and tools raises an increasingly common question: when is AI worth using, and how can it be integrated into the scientific method? This talk presented a practical framework for answering that question through examples from ecology. It explored structured and unstructured data, the evolution from machine learning to foundation models, and strategies such as few-shot learning and human-in-the-loop approaches. It considered when these techniques can complement or offer advantages over traditional statistical methods, and how to select suitable tools for the ecological question, available data, and study objectives. Beyond the technology, the talk examined the role of research in an increasingly automated world, treating AI as a way to extend analytical capabilities rather than replace scientific judgment or ecological knowledge. It also addressed opportunities, limitations, and good practices for building reproducible, scientifically robust workflows.",
         "images": [
             {
-                "src": "images/events/ii_jornadas_ecoinf/me_introducing_web.webp",
-                "alt": "Alba presenting the talk beside its title slide"
+                "src": "images/events/ii_jornadas_ecoinf/presentation_room_slides_web.webp",
+                "alt": "Presentation room with the talk's title slide on screen"
             },
             {
                 "src": "images/events/ii_jornadas_ecoinf/group_photo.jpeg",
                 "alt": "Event participants gathered for a group photo in Seville"
-            },
-            {
-                "src": "images/events/ii_jornadas_ecoinf/presentation_room_slides_web.webp",
-                "alt": "Presentation room with the talk's title slide on screen"
             },
             {
                 "src": "images/events/ii_jornadas_ecoinf/sevilla_views.jpg",

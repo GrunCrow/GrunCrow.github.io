@@ -541,6 +541,7 @@ section.card {
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    scroll-margin-top: 120px;
 }
 
 .project-box.featured-card {
@@ -682,6 +683,21 @@ img {
 
 .project-images-rectangles img:hover {
     transform: scale(1.02);
+}
+
+#event-ii-jornadas-ecoinf-2026 .project-images-rectangles img {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+}
+
+@media (min-width: 601px) and (max-width: 960px) {
+    #event-ii-jornadas-ecoinf-2026 .project-images-rectangles img:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 12px) / 2);
+    }
 }
 
 /* Circle images (if used) */

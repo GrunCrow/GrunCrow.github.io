@@ -46,6 +46,11 @@ async function loadProjects() {
             sectionSelector: 'section[id], .project-box[id]',
             offset: 120
         });
+
+        const linkedProject = document.getElementById(window.location.hash.slice(1));
+        if (linkedProject && container.contains(linkedProject)) {
+            linkedProject.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
     } catch (err) {
         if (container) container.innerHTML = '<p>Could not load projects.</p>';
         console.error(err);

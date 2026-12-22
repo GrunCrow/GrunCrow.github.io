@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { buildCollections, buildAreas, formatDiaryText } = require('../js/wildlife-model.js');
+const { buildCollections, buildAreas, formatDiaryText, getSpeciesNames, getOverviewRects } = require('../js/wildlife-model.js');
 
 const trips = [{ id: 'marsh', place: 'The marsh', date: '2026-12-13', description: 'A visit.' }];
 const photos = [
@@ -42,6 +42,38 @@ test('filters photos without misplacing them between collections', () => {
     assert.deepEqual(buildCollections(photos, trips, 'missing'), []);
 });
 
+test('keeps historical fieldwork on the map without creating empty photo collections', () => {
+    const historical = {
+        id: 'historical', areaId: 'marsh', projects: ['ai-census'],
+        species: [{ scientificName: 'Cervus elaphus hispanicus' }]
+    };
+    const entries = [...trips, historical, { id: 'landscape', landscape: { src: 'marsh.webp' } }];
+    assert.deepEqual(buildCollections(photos, entries, 'all').map(group => group.id),
+        ['marsh', 'landscape', undefined]);
+    const mapped = buildAreas([], { marsh: { name: 'Marsh', latitude: 37, longitude: -6.5 } }, [historical], []);
+    assert.deepEqual(mapped[0].trips[0].species, [{ scientificName: 'Cervus elaphus hispanicus' }]);
+    assert.equal(mapped[0].checklists, 0);
+    assert.deepEqual(mapped[0].species, []);
+});
+
+test('resolves bilingual names by scientific identity rather than exported English names', () => {
+    const names = {
+        'pluvialis squatarola': { en: 'Grey plover', es: 'Chorlito gris' },
+        'cervus elaphus hispanicus': { en: 'Iberian red deer', es: 'Ciervo ibérico' }
+    };
+    assert.deepEqual(getSpeciesNames(' Pluvialis squatarola ', names, 'Black-bellied Plover'),
+        { en: 'Grey plover', es: 'Chorlito gris' });
+    assert.deepEqual(getSpeciesNames('Cervus elaphus hispanicus', names),
+        { en: 'Iberian red deer', es: 'Ciervo ibérico' });
+});
+
+test('makes missing translations explicit without inventing a species identification', () => {
+    assert.deepEqual(getSpeciesNames('New species', {}, 'Exported common name'),
+        { en: 'Exported common name', es: 'Nombre en español pendiente' });
+    assert.deepEqual(getSpeciesNames('', { 'unidentified bird': { en: 'Unidentified bird', es: 'Ave sin identificar' } }, 'Unidentified bird'),
+        { en: 'Unidentified bird', es: 'Ave sin identificar' });
+});
+
 test('reports photos referencing a nonexistent collection', () => {
     assert.throws(() => buildCollections([{ collection: 'typo', category: 'birds' }], trips, 'all'), /typo/);
 });
@@ -78,10 +110,53 @@ test('reports trips referencing an unknown map area', () => {
     assert.throws(() => buildAreas([], {}, [{ id: 'trip', areaId: 'missing' }], []), /missing/);
 });
 
+test('separates public landmark positions without changing rounded eBird records or their associations', () => {
+    const observations = [
+        { id: 'algaida', latitude: 36.5, longitude: -6.2, checklists: 2, species: [{ scientificName: 'Pica pica' }] },
+        { id: 'bay', latitude: 36.5, longitude: -6.2, checklists: 1, species: [] }
+    ];
+    const labels = {
+        algaida: { name: 'Algaida', latitude: 36.5, longitude: -6.2, mapPosition: { latitude: 36.535, longitude: -6.21 } },
+        bay: { name: 'Bay', latitude: 36.5, longitude: -6.2 },
+        esperanza: { name: 'Esperanza', latitude: 36.5, longitude: -6.2, mapPosition: { latitude: 36.512, longitude: -6.153 } }
+    };
+    const result = buildAreas(observations, labels,
+        [{ id: 'visit', areaId: 'algaida' }, { id: 'historical', areaId: 'esperanza' }],
+        [{ collection: 'visit', species: 'Pica pica' }]);
+    assert.deepEqual(result.map(area => [area.latitude, area.longitude]),
+        [[36.535, -6.21], [36.5, -6.2], [36.512, -6.153]]);
+    assert.equal(result[0].photos.length, 1);
+    assert.deepEqual(result[0].species, [{ scientificName: 'Pica pica' }]);
+    assert.equal(result[1].photos.length, 0);
+    assert.equal(result[2].checklists, 0);
+    assert.deepEqual(observations.map(area => [area.latitude, area.longitude]), [[36.5, -6.2], [36.5, -6.2]]);
+});
+
+test('rejects invalid public map positions and still detects mismatched source coordinates', () => {
+    const label = { name: 'Landmark', latitude: 36.5, longitude: -6.2 };
+    assert.throws(() => buildAreas([], { place: { ...label, mapPosition: { latitude: 91, longitude: 0 } } },
+        [{ id: 'visit', areaId: 'place' }], []), /map position/i);
+    assert.throws(() => buildAreas([{ id: 'place', latitude: 40, longitude: -6.2, checklists: 1, species: [] }],
+        { place: { ...label, mapPosition: { latitude: 36.535, longitude: -6.21 } } }, [], []), /mismatched/i);
+});
+
+test('projects overview extents within the world tile and splits wrapped views at the dateline', () => {
+    assert.deepEqual(getOverviewRects({ x: 115, y: 88 }, { x: 125, y: 95 }),
+        [{ x: 115, y: 88, width: 10, height: 7 }]);
+    assert.deepEqual(getOverviewRects({ x: -6, y: 85 }, { x: 9, y: 100 }),
+        [{ x: 250, y: 85, width: 6, height: 15 }, { x: 0, y: 85, width: 9, height: 15 }]);
+    assert.deepEqual(getOverviewRects({ x: 506, y: 85 }, { x: 521, y: 100 }),
+        [{ x: 250, y: 85, width: 6, height: 15 }, { x: 0, y: 85, width: 9, height: 15 }]);
+    assert.deepEqual(getOverviewRects({ x: -20, y: -3 }, { x: 300, y: 260 }),
+        [{ x: 0, y: 0, width: 256, height: 256 }]);
+});
+
 test('all diary image paths resolve to existing files', () => {
     const root = path.join(__dirname, '..');
     const diaryPhotos = JSON.parse(fs.readFileSync(path.join(root, 'data', 'wildlife-photos.json'), 'utf8'));
     const diaryTrips = JSON.parse(fs.readFileSync(path.join(root, 'data', 'wildlife-trips.json'), 'utf8'));
     const images = [...diaryPhotos.map(photo => photo.src), ...diaryTrips.filter(trip => trip.landscape).map(trip => trip.landscape.src)];
     assert.deepEqual(images.filter(src => !fs.existsSync(path.join(root, src))), []);
+    assert.deepEqual(images.filter(src => src.split('/').some(part => /^[_#.]/.test(part))),
+        [], 'GitHub Pages/Jekyll excludes paths beginning with an underscore, dot, or hash');
 });

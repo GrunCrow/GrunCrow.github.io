@@ -12,6 +12,26 @@ const WildlifeModel = (() => {
             )}</p>`).join('');
     }
 
+    function getSpeciesNames(scientificName, catalogue, fallback = '') {
+        const key = (scientificName || fallback).trim().toLowerCase();
+        const names = catalogue[key];
+        return {
+            en: names?.en || fallback || scientificName || 'Unidentified wildlife',
+            es: names?.es || 'Nombre en español pendiente'
+        };
+    }
+
+    function getOverviewRects(northWest, southEast) {
+        const width = Math.min(256, southEast.x - northWest.x);
+        const y = Math.max(0, Math.min(256, northWest.y));
+        const height = Math.max(0, Math.min(256, southEast.y) - y);
+        const x = width === 256 ? 0 : ((northWest.x % 256) + 256) % 256;
+        const firstWidth = Math.min(width, 256 - x);
+        const rectangles = [{ x, y, width: firstWidth, height }];
+        if (firstWidth < width) rectangles.push({ x: 0, y, width: width - firstWidth, height });
+        return rectangles;
+    }
+
     function buildCollections(photos, trips, category) {
         const collections = trips.map(trip => ({ ...trip, photos: [] }));
         const byId = new Map(collections.map(collection => [collection.id, collection]));
@@ -23,7 +43,7 @@ const WildlifeModel = (() => {
             if (category === 'all' || photo.category === category) collection.photos.push(photo);
         }
         if (unassigned.photos.length) collections.push(unassigned);
-        return category === 'all' ? collections : collections.filter(collection => collection.photos.length);
+        return collections.filter(collection => collection.photos.length || (category === 'all' && collection.landscape));
     }
 
     function buildAreas(observations, labels, trips, photos) {
@@ -31,19 +51,24 @@ const WildlifeModel = (() => {
         function getArea(id, observation) {
             const label = labels[id];
             if (!label && !observation) throw new Error(`Unknown map area: ${id}`);
+            if (observation && label &&
+                (label.latitude !== observation.latitude || label.longitude !== observation.longitude)) {
+                throw new Error(`Mismatched coordinates for map area: ${id}`);
+            }
             if (!areas.has(id)) {
+                const position = label?.mapPosition || observation || label;
+                if (!Number.isFinite(position.latitude) || Math.abs(position.latitude) > 90 ||
+                    !Number.isFinite(position.longitude) || Math.abs(position.longitude) > 180) {
+                    throw new Error(`Invalid map position for area: ${id}`);
+                }
                 areas.set(id, {
                     id, name: label ? label.name : 'Unnamed location',
-                    latitude: observation ? observation.latitude : label.latitude,
-                    longitude: observation ? observation.longitude : label.longitude,
+                    latitude: position.latitude,
+                    longitude: position.longitude,
                     checklists: 0, species: [], trips: [], photos: []
                 });
             }
-            const area = areas.get(id);
-            if (label && (label.latitude !== area.latitude || label.longitude !== area.longitude)) {
-                throw new Error(`Mismatched coordinates for map area: ${id}`);
-            }
-            return area;
+            return areas.get(id);
         }
         for (const observation of observations) {
             if (areas.has(observation.id)) throw new Error(`Duplicate map area: ${observation.id}`);
@@ -66,7 +91,7 @@ const WildlifeModel = (() => {
         return [...areas.values()];
     }
 
-    return { escapeHtml, formatDiaryText, buildCollections, buildAreas };
+    return { escapeHtml, formatDiaryText, getSpeciesNames, getOverviewRects, buildCollections, buildAreas };
 })();
 
 if (typeof module !== 'undefined') module.exports = WildlifeModel;
